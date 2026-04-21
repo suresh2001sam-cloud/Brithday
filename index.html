@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🎂 Birthday Wish Maker</title>
+<meta id="ogTitle" property="og:title" content="🎂 Birthday Wish Maker">
+<meta id="ogDesc" property="og:description" content="Create beautiful birthday wishes!">
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -14,354 +16,141 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
-body{font-family:'Poppins',sans-serif;background:var(--bg1);color:var(--text);overflow:hidden}
+body{font-family:'Poppins',sans-serif;background:var(--bg1);color:var(--text)}
 
-/* ── PAGES ── */
 .page{position:fixed;inset:0;overflow-y:auto;transition:opacity .35s,transform .35s;will-change:transform}
 .page.hidden{opacity:0;pointer-events:none;transform:translateY(30px)}
-.page.slide-left{transform:translateX(-100%);opacity:0;pointer-events:none}
-
-/* ── CANVAS ── */
 #cc{position:fixed;inset:0;pointer-events:none;z-index:9999}
 
-/* ════════════════════
-   HOME PAGE
-════════════════════ */
+/* ════ HOME ════ */
 #home{background:linear-gradient(160deg,var(--bg1),var(--bg2),var(--bg3))}
-
-.home-hero{
-  padding:3rem 1.5rem 1.5rem;
-  text-align:center;position:relative;
-  overflow:hidden;min-height:280px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-}
-.home-hero::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 120%,rgba(199,125,255,.25),transparent 70%);
-  pointer-events:none;
-}
-.home-logo{
-  font-family:'Pacifico',cursive;font-size:clamp(2rem,6vw,3.5rem);
-  background:linear-gradient(135deg,var(--yellow),var(--pink),var(--purple));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-size:200%;animation:ga 4s ease infinite;margin-bottom:.5rem;
-}
+.home-hero{padding:3rem 1.5rem 1.5rem;text-align:center;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.home-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(199,125,255,.25),transparent 70%);pointer-events:none}
+.home-logo{font-family:'Pacifico',cursive;font-size:clamp(2rem,6vw,3.5rem);background:linear-gradient(135deg,var(--yellow),var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:ga 4s ease infinite;margin-bottom:.5rem}
 @keyframes ga{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
 .home-sub{color:var(--muted);font-size:.9rem;letter-spacing:2px;margin-bottom:2rem}
-
-.btn-create{
-  background:linear-gradient(135deg,var(--pink),var(--purple));
-  border:none;color:#fff;font-family:'Poppins',sans-serif;font-weight:600;
-  font-size:1rem;padding:14px 36px;border-radius:50px;cursor:pointer;
-  transition:transform .25s,box-shadow .25s;letter-spacing:.5px;
-  box-shadow:0 4px 24px rgba(199,125,255,.4);
-}
+.btn-create{background:linear-gradient(135deg,var(--pink),var(--purple));border:none;color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:1rem;padding:14px 36px;border-radius:50px;cursor:pointer;transition:transform .25s,box-shadow .25s;letter-spacing:.5px;box-shadow:0 4px 24px rgba(199,125,255,.4)}
 .btn-create:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(199,125,255,.6)}
-.btn-create:active{transform:scale(.97)}
-
-/* floating emojis behind hero */
 .fe{position:absolute;pointer-events:none;animation:flt linear infinite;font-size:1.8rem;opacity:.4}
 @keyframes flt{0%{transform:translateY(120%) rotate(-5deg);opacity:0}10%{opacity:.5}90%{opacity:.4}100%{transform:translateY(-120%) rotate(10deg);opacity:0}}
-
-/* saved wishes list */
-.section-title{
-  padding:.75rem 1.5rem 0;font-size:.75rem;letter-spacing:2px;
-  color:var(--muted);text-transform:uppercase;
-}
-.empty-state{
-  text-align:center;padding:3rem 1rem;
-  color:var(--muted);font-size:.9rem;
-}
+.section-title{padding:.75rem 1.5rem 0;font-size:.75rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:.9rem}
 .empty-state .big{font-size:3rem;margin-bottom:1rem;display:block}
-
 .wish-cards{display:flex;flex-direction:column;gap:12px;padding:1rem 1.2rem 6rem}
-.wish-card{
-  background:var(--glass);backdrop-filter:blur(16px);
-  border:1px solid var(--border);border-radius:20px;
-  padding:1rem 1.2rem;cursor:pointer;
-  transition:transform .2s,background .2s,box-shadow .2s;
-  display:flex;align-items:center;gap:14px;
-}
+.wish-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:20px;padding:1rem 1.2rem;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;display:flex;align-items:center;gap:14px}
 .wish-card:hover{transform:translateY(-2px);background:var(--glass2);box-shadow:0 8px 32px rgba(0,0,0,.3)}
-.card-photo{
-  width:60px;height:60px;border-radius:50%;flex-shrink:0;
-  background:linear-gradient(135deg,var(--pink),var(--purple));
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.6rem;overflow:hidden;border:3px solid rgba(255,255,255,.2);
-}
+.card-photo{width:60px;height:60px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.6rem;overflow:hidden;border:3px solid rgba(255,255,255,.2)}
 .card-photo img{width:100%;height:100%;object-fit:cover}
 .card-info{flex:1;min-width:0}
 .card-name{font-weight:600;font-size:1rem;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-msg{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-date{color:var(--muted);font-size:.72rem;margin-top:3px}
 .card-actions{display:flex;gap:8px;flex-shrink:0}
-.icon-btn{
-  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
-  background:var(--glass);cursor:pointer;display:flex;align-items:center;justify-content:center;
-  transition:all .2s;font-size:.85rem;
-}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--glass);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:.85rem}
 .icon-btn:hover{background:var(--glass2);transform:scale(1.1)}
 .icon-btn.del:hover{border-color:rgba(255,100,100,.5);background:rgba(255,100,100,.15)}
+.icon-btn.sh:hover{border-color:var(--pink);background:rgba(255,107,157,.15)}
 
-/* ════════════════════
-   CREATE PAGE
-════════════════════ */
+/* ════ CREATE ════ */
 #create{background:linear-gradient(160deg,var(--bg1),var(--bg2),var(--bg3))}
-
-.page-header{
-  display:flex;align-items:center;gap:12px;
-  padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:100;
-  background:rgba(15,5,36,.85);backdrop-filter:blur(20px);
-}
-.back-btn{
-  width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
-  background:var(--glass);cursor:pointer;display:flex;align-items:center;justify-content:center;
-  font-size:1.1rem;transition:all .2s;flex-shrink:0;
-}
+.page-header{display:flex;align-items:center;gap:12px;padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;background:rgba(15,5,36,.85);backdrop-filter:blur(20px)}
+.back-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--glass);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s;flex-shrink:0}
 .back-btn:hover{background:var(--glass2);transform:scale(1.05)}
 .page-title{font-weight:600;font-size:1.1rem}
-
 .form-body{padding:1.5rem;max-width:600px;margin:0 auto;padding-bottom:7rem}
-
-/* ── PHOTO UPLOAD ── */
-.photo-upload-area{
-  width:100%;border-radius:20px;border:2px dashed var(--border);
-  background:var(--glass);padding:2rem;
-  display:flex;flex-direction:column;align-items:center;gap:1rem;
-  cursor:pointer;transition:all .3s;margin-bottom:1.5rem;
-  position:relative;overflow:hidden;
-}
-.photo-upload-area:hover,.photo-upload-area.drag{
-  border-color:var(--pink);background:rgba(255,107,157,.08);
-  transform:scale(1.01);
-}
+.photo-upload-area{width:100%;border-radius:20px;border:2px dashed var(--border);background:var(--glass);padding:2rem;display:flex;flex-direction:column;align-items:center;gap:1rem;cursor:pointer;transition:all .3s;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.photo-upload-area:hover,.photo-upload-area.drag{border-color:var(--pink);background:rgba(255,107,157,.08);transform:scale(1.01)}
 .photo-upload-area.has-photo{border-style:solid;border-color:var(--pink);padding:0}
 .photo-preview-wrap{width:100%;height:240px;position:relative}
 .photo-preview-wrap img{width:100%;height:100%;object-fit:cover;border-radius:18px}
-.photo-overlay{
-  position:absolute;inset:0;border-radius:18px;
-  background:rgba(0,0,0,.45);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;
-  opacity:0;transition:opacity .3s;color:#fff;font-size:.85rem;
-}
+.photo-overlay{position:absolute;inset:0;border-radius:18px;background:rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity .3s;color:#fff;font-size:.85rem}
 .photo-preview-wrap:hover .photo-overlay{opacity:1}
-.upload-icon{
-  width:64px;height:64px;border-radius:50%;
-  background:linear-gradient(135deg,var(--pink),var(--purple));
-  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
-}
+.upload-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.8rem}
 .upload-text{text-align:center}
 .upload-text strong{display:block;font-size:1rem;margin-bottom:4px}
 .upload-text span{color:var(--muted);font-size:.82rem}
-.upload-hint{
-  background:rgba(255,107,157,.15);border:1px solid rgba(255,107,157,.3);
-  border-radius:12px;padding:8px 16px;font-size:.78rem;color:var(--pink);
-}
-
-/* ── FORM FIELDS ── */
+.optional-tag{background:rgba(255,217,61,.12);border:1px solid rgba(255,217,61,.3);color:var(--yellow);font-size:.72rem;border-radius:20px;padding:4px 12px;letter-spacing:1px}
 .field{margin-bottom:1.2rem}
 .field label{display:block;font-size:.75rem;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
-.field input,.field textarea{
-  width:100%;background:var(--glass);border:1px solid var(--border);
-  border-radius:14px;padding:13px 16px;color:#fff;
-  font-family:'Poppins',sans-serif;font-size:.95rem;outline:none;
-  transition:border .3s,box-shadow .3s;resize:none;
-}
+.field input,.field textarea{width:100%;background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:13px 16px;color:#fff;font-family:'Poppins',sans-serif;font-size:.95rem;outline:none;transition:border .3s,box-shadow .3s;resize:none}
 .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.3)}
-.field input:focus,.field textarea:focus{
-  border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,107,157,.15);
-}
-
-/* ── THEME PICKS ── */
+.field input:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,107,157,.15)}
 .pick-label{font-size:.75rem;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px;text-transform:uppercase}
 .theme-grid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.5rem}
-.theme-chip{
-  padding:8px 16px;border-radius:50px;border:2px solid var(--border);
-  background:var(--glass);font-size:.8rem;cursor:pointer;
-  transition:all .25s;font-family:'Poppins',sans-serif;color:#fff;
-  display:flex;align-items:center;gap:6px;
-}
-.theme-chip:hover,.theme-chip.sel{border-color:#fff;background:var(--glass2);transform:scale(1.05)}
-.theme-chip.sel{border-color:var(--pink);box-shadow:0 0 12px rgba(255,107,157,.3)}
-
+.theme-chip{padding:8px 16px;border-radius:50px;border:2px solid var(--border);background:var(--glass);font-size:.8rem;cursor:pointer;transition:all .25s;font-family:'Poppins',sans-serif;color:#fff;display:flex;align-items:center;gap:6px}
+.theme-chip.sel{border-color:var(--pink);background:var(--glass2);box-shadow:0 0 12px rgba(255,107,157,.3)}
 .bg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
-.bg-chip{
-  aspect-ratio:1;border-radius:16px;cursor:pointer;border:3px solid transparent;
-  transition:all .25s;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:4px;
-  background:var(--glass);font-size:1.6rem;
-}
+.bg-chip{aspect-ratio:1;border-radius:16px;cursor:pointer;border:3px solid transparent;transition:all .25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--glass);font-size:1.6rem}
 .bg-chip span{font-size:.65rem;color:var(--muted)}
 .bg-chip.sel{border-color:var(--pink);transform:scale(1.08);box-shadow:0 0 16px rgba(255,107,157,.4)}
-
-/* ── SAVE BTN ── */
-.bottom-bar{
-  position:fixed;bottom:0;left:0;right:0;
-  padding:1rem 1.5rem 1.5rem;
-  background:linear-gradient(to top,rgba(15,5,36,1) 60%,transparent);
-  z-index:100;
-}
-.btn-save{
-  width:100%;max-width:560px;display:block;margin:0 auto;
-  padding:15px;border-radius:50px;border:none;
-  background:linear-gradient(135deg,var(--pink),var(--yellow));
-  color:#fff;font-family:'Poppins',sans-serif;font-weight:700;
-  font-size:1rem;cursor:pointer;letter-spacing:.5px;
-  transition:transform .25s,box-shadow .25s;
-  box-shadow:0 4px 24px rgba(255,107,157,.5);
-}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;padding:1rem 1.5rem 1.5rem;background:linear-gradient(to top,rgba(15,5,36,1) 60%,transparent);z-index:100}
+.btn-save{width:100%;max-width:560px;display:block;margin:0 auto;padding:15px;border-radius:50px;border:none;background:linear-gradient(135deg,var(--pink),var(--yellow));color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;letter-spacing:.5px;transition:transform .25s,box-shadow .25s;box-shadow:0 4px 24px rgba(255,107,157,.5)}
 .btn-save:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,107,157,.7)}
-.btn-save:active{transform:scale(.98)}
 
-/* ════════════════════
-   VIEW PAGE
-════════════════════ */
+/* ════ VIEW ════ */
 #view{overflow:hidden}
-.view-bg{
-  position:fixed;inset:0;
-  background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
-  z-index:0;
-}
+.view-bg{position:fixed;inset:0;background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));z-index:0}
 .view-bg-items{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.bg-emoji{
-  position:absolute;animation:bgFloat linear infinite;
-  pointer-events:none;user-select:none;
-}
-@keyframes bgFloat{
-  0%{transform:translateY(110vh) rotate(-8deg);opacity:0}
-  6%{opacity:.8}90%{opacity:.7}
-  100%{transform:translateY(-160px) rotate(12deg);opacity:0}
-}
-.view-header{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1rem 1.5rem;
-  background:linear-gradient(to bottom,rgba(15,5,36,.8),transparent);
-}
-.view-back{
-  width:40px;height:40px;border-radius:50%;
-  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,.2);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
-  transition:all .2s;
-}
+.bg-emoji{position:absolute;animation:bgFloat linear infinite;pointer-events:none;user-select:none}
+@keyframes bgFloat{0%{transform:translateY(110vh) rotate(-8deg);opacity:0}6%{opacity:.8}90%{opacity:.7}100%{transform:translateY(-160px) rotate(12deg);opacity:0}}
+.view-header{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;background:linear-gradient(to bottom,rgba(15,5,36,.8),transparent)}
+.view-back{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .2s}
 .view-back:hover{background:rgba(255,255,255,.25)}
 .view-actions{display:flex;gap:10px}
-.view-action{
-  padding:8px 20px;border-radius:50px;border:1px solid rgba(255,255,255,.25);
-  background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
-  color:#fff;font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:500;
-  cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;
-}
+.view-action{padding:8px 20px;border-radius:50px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);backdrop-filter:blur(8px);color:#fff;font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
 .view-action:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
-.view-action.share-btn{
-  background:linear-gradient(135deg,var(--pink),var(--purple));
-  border-color:transparent;box-shadow:0 2px 12px rgba(255,107,157,.4);
-}
-
-.view-content{
-  position:relative;z-index:10;min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:6rem 1.5rem 3rem;text-align:center;
-}
-
-/* Photo */
-.view-photo-ring{
-  width:200px;height:200px;border-radius:50%;
-  border:6px solid rgba(255,255,255,.9);overflow:hidden;
-  box-shadow:0 0 0 10px rgba(255,107,157,.3),0 0 60px rgba(255,107,157,.4);
-  margin-bottom:2rem;flex-shrink:0;
-  animation:photoGlow 3s ease-in-out infinite;
-}
-@keyframes photoGlow{
-  0%,100%{box-shadow:0 0 0 10px rgba(255,107,157,.3),0 0 60px rgba(255,107,157,.4)}
-  50%{box-shadow:0 0 0 18px rgba(255,107,157,.1),0 0 90px rgba(255,107,157,.6)}
-}
+.view-action.share-btn{background:linear-gradient(135deg,var(--pink),var(--purple));border-color:transparent;box-shadow:0 2px 12px rgba(255,107,157,.4)}
+.view-content{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6rem 1.5rem 3rem;text-align:center}
+.view-photo-ring{width:200px;height:200px;border-radius:50%;border:6px solid rgba(255,255,255,.9);overflow:hidden;box-shadow:0 0 0 10px rgba(255,107,157,.3),0 0 60px rgba(255,107,157,.4);margin-bottom:2rem;flex-shrink:0;animation:photoGlow 3s ease-in-out infinite}
+@keyframes photoGlow{0%,100%{box-shadow:0 0 0 10px rgba(255,107,157,.3),0 0 60px rgba(255,107,157,.4)}50%{box-shadow:0 0 0 18px rgba(255,107,157,.1),0 0 90px rgba(255,107,157,.6)}}
 .view-photo-ring img{width:100%;height:100%;object-fit:cover}
-.view-photo-emoji{
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  font-size:4rem;
-  background:linear-gradient(135deg,rgba(255,107,157,.3),rgba(199,125,255,.3));
-}
-
+.view-photo-emoji{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,rgba(255,107,157,.3),rgba(199,125,255,.3))}
 .view-sub{font-size:.85rem;letter-spacing:4px;color:rgba(255,255,255,.65);margin-bottom:.4rem}
-.view-title{
-  font-family:'Pacifico',cursive;
-  font-size:clamp(2.5rem,10vw,6rem);line-height:1.1;margin-bottom:.4rem;
-  background:linear-gradient(135deg,var(--yellow),var(--pink),var(--green),var(--blue),var(--purple));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-size:300%;animation:ga 4s ease infinite;
-  filter:drop-shadow(0 0 24px rgba(255,107,157,.5));
-}
-.view-name{
-  font-family:'Dancing Script',cursive;
-  font-size:clamp(2rem,6vw,4rem);color:var(--yellow);margin-bottom:1rem;
-  text-shadow:0 0 24px rgba(255,217,61,.7);
-}
-.view-msg{
-  font-size:clamp(.9rem,2.5vw,1.05rem);color:rgba(255,255,255,.85);
-  max-width:560px;line-height:1.85;margin:0 auto;
-}
+.view-title{font-family:'Pacifico',cursive;font-size:clamp(2.5rem,10vw,6rem);line-height:1.1;margin-bottom:.4rem;background:linear-gradient(135deg,var(--yellow),var(--pink),var(--green),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:300%;animation:ga 4s ease infinite;filter:drop-shadow(0 0 24px rgba(255,107,157,.5))}
+.view-name{font-family:'Dancing Script',cursive;font-size:clamp(2rem,6vw,4rem);color:var(--yellow);margin-bottom:1rem;text-shadow:0 0 24px rgba(255,217,61,.7)}
+.view-msg{font-size:clamp(.9rem,2.5vw,1.05rem);color:rgba(255,255,255,.85);max-width:560px;line-height:1.85;margin:0 auto}
 .star{position:absolute;border-radius:50%;background:#fff;pointer-events:none;animation:twinkle 2s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.1}to{opacity:.9}}
 
-/* ── SHARE DRAWER ── */
-.drawer-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;
-  opacity:0;pointer-events:none;transition:opacity .3s;
-}
+/* ════ SHARE DRAWER ════ */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;opacity:0;pointer-events:none;transition:opacity .3s}
 .drawer-overlay.on{opacity:1;pointer-events:all}
-.share-drawer{
-  position:fixed;bottom:0;left:0;right:0;z-index:1000;
-  background:rgba(18,8,40,.97);backdrop-filter:blur(24px);
-  border-top:1px solid var(--border);border-radius:28px 28px 0 0;
-  padding:1.5rem 1.5rem 2.5rem;
-  transform:translateY(100%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);
-}
+.share-drawer{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:rgba(18,8,40,.97);backdrop-filter:blur(24px);border-top:1px solid var(--border);border-radius:28px 28px 0 0;padding:1.5rem 1.5rem 2.5rem;transform:translateY(100%);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .drawer-overlay.on .share-drawer{transform:translateY(0)}
 .drawer-handle{width:40px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 1.2rem}
 .drawer-title{text-align:center;font-weight:600;font-size:1rem;margin-bottom:1.2rem;color:var(--yellow)}
+
+/* Link box */
+.link-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:1.2rem}
+.link-url{flex:1;font-size:.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:monospace}
+.link-copy-btn{flex-shrink:0;padding:6px 14px;border-radius:20px;border:none;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-family:'Poppins',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;transition:all .2s}
+.link-copy-btn:hover{transform:scale(1.05)}
+
 .share-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:.5rem}
-.share-tile{
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  padding:14px 8px;border-radius:16px;background:var(--glass);
-  border:1px solid var(--border);cursor:pointer;transition:all .2s;
-}
+.share-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;background:var(--glass);border:1px solid var(--border);cursor:pointer;transition:all .2s}
 .share-tile:hover{background:var(--glass2);transform:translateY(-3px)}
 .share-tile .icon{font-size:1.6rem}
 .share-tile .lbl{font-size:.7rem;color:var(--muted);text-align:center}
-.drawer-close{
-  width:100%;margin-top:.8rem;padding:12px;border-radius:50px;
-  border:1px solid var(--border);background:var(--glass);
-  color:var(--muted);font-family:'Poppins',sans-serif;font-size:.9rem;
-  cursor:pointer;transition:all .2s;
-}
+
+/* Photo share section */
+.photo-share-section{margin-bottom:1rem}
+.photo-share-title{font-size:.75rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;text-align:center}
+.photo-share-row{display:flex;gap:10px}
+.photo-share-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;background:var(--glass);border:1px solid var(--border);cursor:pointer;transition:all .2s;font-size:.82rem;color:#fff;font-family:'Poppins',sans-serif}
+.photo-share-btn:hover{background:var(--glass2);transform:translateY(-2px)}
+.photo-share-btn.primary{background:linear-gradient(135deg,rgba(255,107,157,.3),rgba(199,125,255,.3));border-color:var(--pink)}
+.drawer-close{width:100%;margin-top:.8rem;padding:12px;border-radius:50px;border:1px solid var(--border);background:var(--glass);color:var(--muted);font-family:'Poppins',sans-serif;font-size:.9rem;cursor:pointer;transition:all .2s}
 .drawer-close:hover{background:var(--glass2);color:#fff}
 
-/* ── TOAST ── */
-.toast{
-  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:rgba(107,203,119,.96);color:#fff;padding:10px 24px;border-radius:50px;
-  font-size:.87rem;font-weight:600;z-index:2000;
-  opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;
-  box-shadow:0 4px 20px rgba(0,0,0,.4);white-space:nowrap;
-}
+/* ════ TOAST ════ */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(107,203,119,.96);color:#fff;padding:10px 24px;border-radius:50px;font-size:.87rem;font-weight:600;z-index:2000;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.4);white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.warn{background:rgba(255,107,61,.96)}
 
-/* ── DELETE CONFIRM ── */
-.confirm-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:2000;
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;transition:opacity .25s;
-}
+/* ════ CONFIRM ════ */
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .confirm-overlay.on{opacity:1;pointer-events:all}
-.confirm-box{
-  background:rgba(20,10,50,.98);border:1px solid var(--border);
-  border-radius:24px;padding:2rem;max-width:320px;width:90%;text-align:center;
-  transform:scale(.9);transition:transform .25s;
-}
+.confirm-box{background:rgba(20,10,50,.98);border:1px solid var(--border);border-radius:24px;padding:2rem;max-width:320px;width:90%;text-align:center;transform:scale(.9);transition:transform .25s}
 .confirm-overlay.on .confirm-box{transform:scale(1)}
 .confirm-box h4{font-size:1.1rem;margin-bottom:.6rem}
 .confirm-box p{color:var(--muted);font-size:.87rem;margin-bottom:1.5rem;line-height:1.6}
@@ -371,48 +160,47 @@ body{font-family:'Poppins',sans-serif;background:var(--bg1);color:var(--text);ov
 .btn-cancel:hover{background:var(--glass2)}
 .btn-delete{background:rgba(220,60,60,.9);color:#fff;border-color:transparent}
 .btn-delete:hover{background:rgba(220,60,60,1)}
-
-/* sparkle */
 .sp{position:fixed;pointer-events:none;z-index:9998;border-radius:50%;animation:spk .8s ease-out forwards}
 @keyframes spk{0%{opacity:1;transform:scale(0)}50%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(0) translateY(-35px)}}
+
+/* ════ CANVAS DOWNLOAD ════ */
+#shareCanvas{display:none}
 </style>
 </head>
 <body>
 
 <canvas id="cc"></canvas>
+<canvas id="shareCanvas"></canvas>
 
-<!-- ════════ HOME PAGE ════════ -->
+<!-- ════ HOME ════ -->
 <div class="page" id="home">
   <div class="home-hero" id="homeHero">
     <div class="home-logo">🎂 Birthday Wishes</div>
     <p class="home-sub">Create • Save • Share Beautiful Wishes</p>
-    <button class="btn-create" onclick="goTo('create')">✨ Create New Wish</button>
+    <button class="btn-create" onclick="goCreate()">✨ Create New Wish</button>
   </div>
   <p class="section-title">YOUR SAVED WISHES</p>
   <div id="wishList"></div>
 </div>
 
-<!-- ════════ CREATE PAGE ════════ -->
+<!-- ════ CREATE ════ -->
 <div class="page hidden" id="create">
   <div class="page-header">
-    <button class="back-btn" onclick="goTo('home')">←</button>
-    <span class="page-title">Create Birthday Wish</span>
+    <button class="back-btn" id="createBackBtn" onclick="goTo('home')">←</button>
+    <span class="page-title" id="createPageTitle">Create Birthday Wish</span>
   </div>
-
   <div class="form-body">
-
-    <!-- PHOTO UPLOAD -->
     <div class="photo-upload-area" id="uploadArea" onclick="document.getElementById('fi').click()"
       ondragover="event.preventDefault();this.classList.add('drag')"
       ondragleave="this.classList.remove('drag')"
       ondrop="handleDrop(event)">
-      <div id="noPhoto">
+      <div id="noPhoto" style="display:flex;flex-direction:column;align-items:center;gap:1rem">
         <div class="upload-icon">📸</div>
         <div class="upload-text">
           <strong>Upload a Photo</strong>
           <span>Tap to choose or drag & drop here</span>
         </div>
-        <div class="upload-hint">JPG, PNG, GIF supported</div>
+        <div class="optional-tag">✨ OPTIONAL</div>
       </div>
       <div class="photo-preview-wrap" id="previewWrap" style="display:none">
         <img id="previewImg" alt="Preview">
@@ -423,17 +211,14 @@ body{font-family:'Poppins',sans-serif;background:var(--bg1);color:var(--text);ov
       </div>
     </div>
     <input type="file" id="fi" accept="image/*" style="display:none">
-
     <div class="field">
-      <label>Birthday Person's Name</label>
+      <label>Birthday Person's Name *</label>
       <input type="text" id="nameIn" placeholder="Enter their name..." maxlength="40">
     </div>
-
     <div class="field">
       <label>Your Birthday Message</label>
       <textarea id="msgIn" rows="4" placeholder="Write a heartfelt message...&#10;(Leave blank for a beautiful default)"></textarea>
     </div>
-
     <div class="pick-label">Background Style</div>
     <div class="bg-grid">
       <div class="bg-chip sel" data-bg="mix" onclick="pickBG(this)">🎊<span>Mix All</span></div>
@@ -441,9 +226,8 @@ body{font-family:'Poppins',sans-serif;background:var(--bg1);color:var(--text);ov
       <div class="bg-chip" data-bg="balloons" onclick="pickBG(this)">🎈<span>Balloons</span></div>
       <div class="bg-chip" data-bg="cakes" onclick="pickBG(this)">🎂<span>Cakes</span></div>
     </div>
-
     <div class="pick-label">Color Theme</div>
-    <div class="theme-grid" id="themeGrid">
+    <div class="theme-grid">
       <div class="theme-chip sel" data-theme="purple" onclick="pickTheme(this)">💜 Royal</div>
       <div class="theme-chip" data-theme="pink" onclick="pickTheme(this)">💗 Rose</div>
       <div class="theme-chip" data-theme="blue" onclick="pickTheme(this)">💙 Ocean</div>
@@ -453,27 +237,23 @@ body{font-family:'Poppins',sans-serif;background:var(--bg1);color:var(--text);ov
       <div class="theme-chip" data-theme="dark" onclick="pickTheme(this)">🖤 Midnight</div>
       <div class="theme-chip" data-theme="orange" onclick="pickTheme(this)">🧡 Sunset</div>
     </div>
-
   </div>
-
   <div class="bottom-bar">
     <button class="btn-save" onclick="saveWish()">💾 Save & View Wish</button>
   </div>
 </div>
 
-<!-- ════════ VIEW PAGE ════════ -->
+<!-- ════ VIEW ════ -->
 <div class="page hidden" id="view">
   <div class="view-bg" id="viewBg"></div>
   <div class="view-bg-items" id="viewBgItems"></div>
-
   <div class="view-header">
-    <button class="view-back" onclick="goTo('home')">←</button>
+    <button class="view-back" id="viewBackBtn" onclick="goTo('home')">←</button>
     <div class="view-actions">
       <button class="view-action" onclick="editCurrent()">✏️ Edit</button>
       <button class="view-action share-btn" onclick="openShare()">↗ Share</button>
     </div>
   </div>
-
   <div class="view-content" id="viewContent">
     <div class="view-photo-ring" id="viewPhotoRing"></div>
     <p class="view-sub">✨ Wishing You A Very Special ✨</p>
@@ -488,24 +268,39 @@ body{font-family:'Poppins',sans-serif;background:var(--bg1);color:var(--text);ov
   <div class="share-drawer">
     <div class="drawer-handle"></div>
     <div class="drawer-title">🎉 Share This Wish</div>
+
+    <!-- Link copy -->
+    <div class="link-box">
+      <span class="link-url" id="shareLinkDisplay">Loading...</span>
+      <button class="link-copy-btn" onclick="copyLink()">📋 Copy Link</button>
+    </div>
+
+    <!-- Photo share (shown only if wish has photo) -->
+    <div class="photo-share-section" id="photoShareSection" style="display:none">
+      <div class="photo-share-title">📸 Share with Photo</div>
+      <div class="photo-share-row">
+        <button class="photo-share-btn primary" onclick="downloadWishImage()">⬇️ Download Image</button>
+        <button class="photo-share-btn" onclick="shareWishImage()">📤 Share Image</button>
+      </div>
+    </div>
+
+    <!-- Text share -->
     <div class="share-grid">
-      <div class="share-tile" onclick="sv('copy')"><div class="icon">📋</div><div class="lbl">Copy Text</div></div>
       <div class="share-tile" onclick="sv('whatsapp')"><div class="icon">💬</div><div class="lbl">WhatsApp</div></div>
       <div class="share-tile" onclick="sv('telegram')"><div class="icon">✈️</div><div class="lbl">Telegram</div></div>
       <div class="share-tile" onclick="sv('twitter')"><div class="icon">🐦</div><div class="lbl">Twitter/X</div></div>
       <div class="share-tile" onclick="sv('facebook')"><div class="icon">👤</div><div class="lbl">Facebook</div></div>
       <div class="share-tile" onclick="sv('email')"><div class="icon">📧</div><div class="lbl">Email</div></div>
+      <div class="share-tile" onclick="sv('sms')"><div class="icon">💌</div><div class="lbl">SMS</div></div>
+      <div class="share-tile" onclick="sv('copy')"><div class="icon">📋</div><div class="lbl">Copy Text</div></div>
       <div class="share-tile" onclick="sv('native')"><div class="icon">📤</div><div class="lbl">More...</div></div>
-      <div class="share-tile" onclick="sv('print')"><div class="icon">🖨️</div><div class="lbl">Print</div></div>
     </div>
     <button class="drawer-close" onclick="closeShare()">Close</button>
   </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
-<!-- Delete Confirm -->
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-box">
     <h4>Delete this wish?</h4>
@@ -518,9 +313,9 @@ body{font-family:'Poppins',sans-serif;background:var(--bg1);color:var(--text);ov
 </div>
 
 <script>
-/* ════════════════════════════════════
-   STATE
-════════════════════════════════════ */
+/* ════════════════════════════════
+   CONSTANTS
+════════════════════════════════ */
 const THEMES={
   purple:'linear-gradient(150deg,#0f0524,#1e0d45 40%,#2d1260 70%,#3d1570)',
   pink:'linear-gradient(150deg,#1e0524,#450d35 40%,#600d42 70%,#700d42)',
@@ -530,6 +325,10 @@ const THEMES={
   gold:'linear-gradient(150deg,#1a1505,#453a0d 40%,#5e4e0d 70%,#6e5e0d)',
   dark:'linear-gradient(150deg,#05050f,#0d0d20 40%,#0d0d30 70%,#0d0d3a)',
   orange:'linear-gradient(150deg,#1a0d05,#452a0d 40%,#60380d 70%,#70450d)'
+};
+const THEME_COLORS={
+  purple:'#c77dff',pink:'#ff6b9d',blue:'#4d96ff',green:'#6bcb77',
+  red:'#ff6b6b',gold:'#ffd93d',dark:'#8888ff',orange:'#ffaa44'
 };
 const BGSETS={
   mix:['❤️','🎈','🎂','💖','🎉','🎊','🍰','🎀','💕','🎈','🎂','❤️','🧁','💗','🎈','🌟','✨','💝'],
@@ -542,83 +341,139 @@ const DEFAULT_MSG='May this special day bring you endless joy, laughter, and all
 
 let wishes=[],currentId=null,deleteId=null;
 let selectedBG='mix',selectedTheme='purple',photoData=null,bgTimer=null;
+let isDirectView=false; // opened via share link
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
    STORAGE
-════════════════════════════════════ */
+════════════════════════════════ */
 function loadWishes(){
   try{const d=localStorage.getItem('bday_wishes');wishes=d?JSON.parse(d):[]}catch(e){wishes=[]}
 }
 function saveWishes(){
-  try{localStorage.setItem('bday_wishes',JSON.stringify(wishes))}catch(e){showToast('Storage full — photo too large','warn')}
+  try{localStorage.setItem('bday_wishes',JSON.stringify(wishes))}
+  catch(e){showToast('Storage full – photo may be too large','warn')}
 }
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
+   URL ROUTING
+   wish link: ?wish=ID
+════════════════════════════════ */
+function getShareUrl(id){
+  return window.location.href.split('?')[0]+'?wish='+id;
+}
+function checkRoute(){
+  loadWishes();
+  const params=new URLSearchParams(window.location.search);
+  const wishId=params.get('wish');
+  if(wishId){
+    // Someone opened a share link
+    const w=wishes.find(w=>w.id===wishId);
+    if(w){
+      currentId=wishId;
+      isDirectView=true;
+      // show view directly without home
+      document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+      document.getElementById('view').classList.remove('hidden');
+      renderView();
+      startBG();
+      fireConf();
+      return;
+    }
+  }
+  // Normal open → go directly to create
+  goCreate();
+}
+
+/* ════════════════════════════════
    NAVIGATION
-════════════════════════════════════ */
-function goTo(page,fromRight){
+════════════════════════════════ */
+function goTo(page){
   document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
-  const target=document.getElementById(page);
-  target.classList.remove('hidden','slide-left');
-  if(page==='home') renderHome();
-  if(page==='view') renderView();
+  document.getElementById(page).classList.remove('hidden');
   stopBG();
-  if(page==='view') startBG();
+  if(page==='home'){renderHome();isDirectView=false;}
+  if(page==='view'){renderView();startBG();}
 }
 
-/* ════════════════════════════════════
+function goCreate(){
+  // Reset form for new wish
+  currentId=null;photoData=null;
+  document.getElementById('nameIn').value='';
+  document.getElementById('msgIn').value='';
+  document.getElementById('noPhoto').style.display='flex';
+  document.getElementById('previewWrap').style.display='none';
+  document.getElementById('uploadArea').classList.remove('has-photo');
+  document.getElementById('fi').value='';
+  selectedBG='mix';selectedTheme='purple';
+  document.querySelectorAll('.bg-chip').forEach(e=>e.classList.toggle('sel',e.dataset.bg==='mix'));
+  document.querySelectorAll('.theme-chip').forEach(e=>e.classList.toggle('sel',e.dataset.theme==='purple'));
+  document.getElementById('createPageTitle').textContent='Create Birthday Wish';
+  document.getElementById('createBackBtn').onclick=()=>goTo('home');
+  goTo('create');
+}
+
+/* ════════════════════════════════
    HOME
-════════════════════════════════════ */
+════════════════════════════════ */
 function renderHome(){
   loadWishes();
   const el=document.getElementById('wishList');
   if(!wishes.length){
     el.innerHTML=`<div class="empty-state"><span class="big">🎂</span>No wishes yet!<br>Tap <strong>Create New Wish</strong> to get started.</div>`;
-    return;
+  } else {
+    el.innerHTML=`<div class="wish-cards">${wishes.map(w=>`
+      <div class="wish-card" onclick="viewWish('${w.id}')">
+        <div class="card-photo">${w.photo?`<img src="${w.photo}" alt="">`:'🎂'}</div>
+        <div class="card-info">
+          <div class="card-name">${esc(w.name)||'Birthday Wish'}</div>
+          <div class="card-msg">${esc(w.msg||DEFAULT_MSG)}</div>
+          <div class="card-date">${new Date(parseInt(w.id)).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
+        </div>
+        <div class="card-actions" onclick="event.stopPropagation()">
+          <div class="icon-btn sh" title="Share" onclick="quickShareHome('${w.id}')">↗</div>
+          <div class="icon-btn del" title="Delete" onclick="askDelete('${w.id}')">🗑</div>
+        </div>
+      </div>`).join('')}
+    </div>`;
   }
-  el.innerHTML=`<div class="wish-cards">${wishes.map(w=>`
-    <div class="wish-card" onclick="viewWish('${w.id}')">
-      <div class="card-photo">
-        ${w.photo?`<img src="${w.photo}" alt="">`:`🎂`}
-      </div>
-      <div class="card-info">
-        <div class="card-name">${esc(w.name)||'Birthday Wish'}</div>
-        <div class="card-msg">${esc(w.msg)||DEFAULT_MSG}</div>
-        <div class="card-date">${new Date(w.id).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
-      </div>
-      <div class="card-actions" onclick="event.stopPropagation()">
-        <div class="icon-btn" title="Share" onclick="quickShare('${w.id}')">↗</div>
-        <div class="icon-btn del" title="Delete" onclick="askDelete('${w.id}')">🗑</div>
-      </div>
-    </div>`).join('')}
-  </div>`;
   spawnHomeEmojis();
 }
+
 function spawnHomeEmojis(){
   const hero=document.getElementById('homeHero');
   hero.querySelectorAll('.fe').forEach(e=>e.remove());
-  const emojis=['🎂','❤️','🎈','🎉','🌟','✨','🎊','💝'];
-  for(let i=0;i<8;i++){
+  ['🎂','❤️','🎈','🎉','🌟','✨','🎊','💝'].forEach((em,i)=>{
     const fe=document.createElement('div');fe.className='fe';
     const dur=10+Math.random()*10;
-    fe.textContent=emojis[i%emojis.length];
+    fe.textContent=em;
     fe.style.cssText=`left:${Math.random()*100}%;animation-duration:${dur}s;animation-delay:-${Math.random()*dur}s`;
     hero.appendChild(fe);
+  });
+}
+
+function quickShareHome(id){
+  loadWishes();
+  currentId=id;
+  const shareUrl=getShareUrl(id);
+  // Try native share first, fallback to copy link
+  const w=wishes.find(w=>w.id===id);
+  const text=`🎂 Happy Birthday ${w?.name||''}! 🎉\n\n${w?.msg||DEFAULT_MSG}\n\n🎈 Have a wonderful day! ✨`;
+  if(navigator.share){
+    navigator.share({title:`Happy Birthday ${w?.name||''}!`,text,url:shareUrl}).catch(()=>{
+      copyText(shareUrl,'🔗 Link copied!');
+    });
+  } else {
+    copyText(shareUrl,'🔗 Link copied!');
   }
 }
+
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
    CREATE
-════════════════════════════════════ */
-function pickBG(el){
-  document.querySelectorAll('.bg-chip').forEach(e=>e.classList.remove('sel'));
-  el.classList.add('sel');selectedBG=el.dataset.bg;
-}
-function pickTheme(el){
-  document.querySelectorAll('.theme-chip').forEach(e=>e.classList.remove('sel'));
-  el.classList.add('sel');selectedTheme=el.dataset.theme;
-}
+════════════════════════════════ */
+function pickBG(el){document.querySelectorAll('.bg-chip').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');selectedBG=el.dataset.bg}
+function pickTheme(el){document.querySelectorAll('.theme-chip').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');selectedTheme=el.dataset.theme}
 
 document.getElementById('fi').addEventListener('change',function(e){
   const f=e.target.files[0];if(f)readPhoto(f);
@@ -645,25 +500,26 @@ function saveWish(){
   const msg=document.getElementById('msgIn').value.trim();
   if(!name){showToast('Please enter a name! 😊','warn');document.getElementById('nameIn').focus();return;}
   const wish={
-    id:Date.now()+'',name,
-    msg:msg||DEFAULT_MSG,
+    id:currentId||Date.now()+'',
+    name,msg:msg||DEFAULT_MSG,
     photo:photoData||null,
     bg:selectedBG,theme:selectedTheme
   };
   loadWishes();
-  // Check if editing
   if(currentId){
     const idx=wishes.findIndex(w=>w.id===currentId);
-    if(idx>=0){wish.id=currentId;wishes[idx]=wish;}else wishes.unshift(wish);
-  } else {wishes.unshift(wish);}
-  saveWishes();currentId=wish.id;
+    if(idx>=0)wishes[idx]=wish;else wishes.unshift(wish);
+  } else {
+    wishes.unshift(wish);
+  }
+  saveWishes();
+  currentId=wish.id;
   fireConf();
   setTimeout(()=>goTo('view'),400);
 }
 
 function editCurrent(){
   const w=wishes.find(w=>w.id===currentId);if(!w)return;
-  // Populate form
   document.getElementById('nameIn').value=w.name;
   document.getElementById('msgIn').value=w.msg===DEFAULT_MSG?'':w.msg;
   photoData=w.photo||null;
@@ -673,32 +529,32 @@ function editCurrent(){
     document.getElementById('previewWrap').style.display='block';
     document.getElementById('uploadArea').classList.add('has-photo');
   } else {
-    document.getElementById('noPhoto').style.display='';
+    document.getElementById('noPhoto').style.display='flex';
     document.getElementById('previewWrap').style.display='none';
     document.getElementById('uploadArea').classList.remove('has-photo');
   }
-  // set selectors
   selectedBG=w.bg||'mix';selectedTheme=w.theme||'purple';
-  document.querySelectorAll('.bg-chip').forEach(e=>{e.classList.toggle('sel',e.dataset.bg===selectedBG)});
-  document.querySelectorAll('.theme-chip').forEach(e=>{e.classList.toggle('sel',e.dataset.theme===selectedTheme)});
+  document.querySelectorAll('.bg-chip').forEach(e=>e.classList.toggle('sel',e.dataset.bg===selectedBG));
+  document.querySelectorAll('.theme-chip').forEach(e=>e.classList.toggle('sel',e.dataset.theme===selectedTheme));
+  document.getElementById('createPageTitle').textContent='Edit Wish';
+  document.getElementById('createBackBtn').onclick=()=>goTo('view');
   goTo('create');
 }
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
    VIEW
-════════════════════════════════════ */
-function viewWish(id){
-  loadWishes();currentId=id;goTo('view');fireConf();
-}
+════════════════════════════════ */
+function viewWish(id){loadWishes();currentId=id;goTo('view');fireConf()}
+
 function renderView(){
   const w=wishes.find(w=>w.id===currentId);if(!w)return;
+  // Back button — if opened via direct share link, go to home
+  document.getElementById('viewBackBtn').onclick=()=>goTo('home');
   // bg
   document.getElementById('viewBg').style.background=THEMES[w.theme]||THEMES.purple;
   // photo
   const ring=document.getElementById('viewPhotoRing');
-  ring.innerHTML=w.photo
-    ?`<img src="${w.photo}" alt="${esc(w.name)}">`
-    :`<div class="view-photo-emoji">🎂</div>`;
+  ring.innerHTML=w.photo?`<img src="${w.photo}" alt="${esc(w.name)}">`:`<div class="view-photo-emoji">🎂</div>`;
   document.getElementById('viewName').textContent=w.name;
   document.getElementById('viewMsg').textContent=w.msg||DEFAULT_MSG;
   // stars
@@ -712,7 +568,6 @@ function renderView(){
   }
 }
 
-/* BG EMOJI FLOAT */
 function startBG(){
   const w=wishes.find(w=>w.id===currentId);
   const bg=w?.bg||'mix';
@@ -736,60 +591,162 @@ function stopBG(){
   document.getElementById('viewBgItems').innerHTML='';
 }
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
    SHARE
-════════════════════════════════════ */
-function openShare(){document.getElementById('drawerOverlay').classList.add('on')}
+════════════════════════════════ */
+function openShare(){
+  const w=wishes.find(w=>w.id===currentId);if(!w)return;
+  const url=getShareUrl(currentId);
+  document.getElementById('shareLinkDisplay').textContent=url;
+  // show photo share section only if wish has photo
+  document.getElementById('photoShareSection').style.display=w.photo?'block':'none';
+  document.getElementById('drawerOverlay').classList.add('on');
+}
 function closeShare(e){
   if(!e||e.target===document.getElementById('drawerOverlay'))
     document.getElementById('drawerOverlay').classList.remove('on');
 }
-function quickShare(id){
-  currentId=id;loadWishes();
-  const w=wishes.find(w=>w.id===id);if(!w)return;
-  const txt=`🎂 Happy Birthday ${w.name}! 🎉\n\n${w.msg||DEFAULT_MSG}\n\n🎈 Have a wonderful day! ✨`;
-  if(navigator.share){navigator.share({title:`Happy Birthday ${w.name}!`,text:txt}).catch(()=>{})}
-  else{copyText(txt)}
+function copyLink(){
+  const url=getShareUrl(currentId);
+  copyText(url,'🔗 Link copied! Share it anywhere!');
 }
+
 function sv(method){
   const w=wishes.find(w=>w.id===currentId);if(!w)return;
   const name=w.name,msg=w.msg||DEFAULT_MSG;
-  const text=`🎂 Happy Birthday ${name}! 🎉\n\n${msg}\n\n🎈 Have a wonderful day! ✨`;
-  const url=window.location.href;
+  const url=getShareUrl(currentId);
+  const text=`🎂 Happy Birthday ${name}! 🎉\n\n${msg}\n\n🎈 Have a wonderful day! ✨\n\n${url}`;
   document.getElementById('drawerOverlay').classList.remove('on');
-  if(method==='copy'){copyText(text+'\n\n'+url)}
-  else if(method==='whatsapp'){window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(text+'\n'+url),'_blank')}
-  else if(method==='telegram'){window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank')}
-  else if(method==='twitter'){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text),'_blank')}
+  if(method==='copy'){copyText(text,'📋 Wish text copied!')}
+  else if(method==='whatsapp'){window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(text),'_blank')}
+  else if(method==='telegram'){window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(`🎂 Happy Birthday ${name}! 🎉\n\n${msg}\n\n🎈`),'_blank')}
+  else if(method==='twitter'){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(`🎂 Happy Birthday ${name}! 🎉\n\n${msg.slice(0,180)}\n\n${url}`),'_blank')}
   else if(method==='facebook'){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank')}
-  else if(method==='email'){window.open('mailto:?subject='+encodeURIComponent('🎂 Happy Birthday '+name+'!')+'&body='+encodeURIComponent(text+'\n\n'+url))}
+  else if(method==='email'){window.open('mailto:?subject='+encodeURIComponent('🎂 Happy Birthday '+name+'!')+'&body='+encodeURIComponent(text))}
+  else if(method==='sms'){window.open('sms:?&body='+encodeURIComponent(text))}
   else if(method==='native'){
-    if(navigator.share)navigator.share({title:'Happy Birthday '+name+'!',text,url}).catch(()=>copyText(text+'\n'+url));
-    else copyText(text+'\n'+url);
+    if(navigator.share)navigator.share({title:'Happy Birthday '+name+'!',text:`🎂 Happy Birthday ${name}! 🎉\n\n${msg}\n\n🎈 Have a wonderful day! ✨`,url}).catch(()=>copyText(url,'🔗 Link copied!'));
+    else copyText(url,'🔗 Link copied!');
   }
-  else if(method==='print'){
-    const h=document.getElementById('view-header');
-    const hdr=document.querySelector('.view-header');
-    hdr.style.display='none';
-    window.print();setTimeout(()=>hdr.style.display='',600);
-  }
-}
-function copyText(t){
-  if(navigator.clipboard?.writeText){
-    navigator.clipboard.writeText(t).then(()=>showToast('✅ Copied to clipboard!')).catch(()=>fbCopy(t));
-  } else fbCopy(t);
-}
-function fbCopy(t){
-  const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';
-  document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');showToast('✅ Copied!')}
-  catch(e){showToast('⚠️ Could not copy','warn')}
-  document.body.removeChild(ta);
 }
 
-/* ════════════════════════════════════
+/* ── Photo share (draw wish to canvas, download/share) ── */
+async function buildWishImage(){
+  const w=wishes.find(w=>w.id===currentId);if(!w)return null;
+  const canvas=document.getElementById('shareCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=1080,H=1080;
+  canvas.width=W;canvas.height=H;
+
+  // Background gradient
+  const grad=ctx.createLinearGradient(0,0,W,H);
+  const tc=THEME_COLORS[w.theme]||'#c77dff';
+  grad.addColorStop(0,'#0f0524');
+  grad.addColorStop(.5,'#1e0d45');
+  grad.addColorStop(1,'#2d1260');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+
+  // Decorative circles
+  ctx.save();ctx.globalAlpha=.15;
+  ctx.fillStyle=tc;
+  ctx.beginPath();ctx.arc(W*.8,H*.15,200,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(W*.15,H*.85,180,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  // Photo circle
+  if(w.photo){
+    await new Promise(res=>{
+      const img=new Image();
+      img.onload=()=>{
+        const cx=W/2,cy=350,r=200;
+        ctx.save();
+        ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+        ctx.drawImage(img,cx-r,cy-r,r*2,r*2);
+        ctx.restore();
+        // Ring
+        ctx.save();ctx.globalAlpha=.9;
+        ctx.strokeStyle='#fff';ctx.lineWidth=10;
+        ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);ctx.stroke();
+        ctx.strokeStyle=tc;ctx.lineWidth=5;ctx.globalAlpha=.6;
+        ctx.beginPath();ctx.arc(cx,cy,r+14,0,Math.PI*2);ctx.stroke();
+        ctx.restore();
+        res();
+      };
+      img.onerror=res;
+      img.src=w.photo;
+    });
+  } else {
+    // Emoji placeholder
+    ctx.font='120px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('🎂',W/2,350);
+  }
+
+  // Text
+  ctx.textAlign='center';ctx.textBaseline='top';
+
+  // Sub
+  ctx.font='600 28px Poppins,sans-serif';ctx.fillStyle='rgba(255,255,255,0.6)';ctx.letterSpacing='8px';
+  ctx.fillText('✨  WISHING YOU A VERY SPECIAL  ✨',W/2,600);
+
+  // Happy Birthday
+  ctx.font='bold 90px Pacifico,cursive';
+  const hbGrad=ctx.createLinearGradient(0,640,W,720);
+  hbGrad.addColorStop(0,'#ffd93d');hbGrad.addColorStop(.5,'#ff6b9d');hbGrad.addColorStop(1,tc);
+  ctx.fillStyle=hbGrad;
+  ctx.fillText('Happy Birthday!',W/2,640);
+
+  // Name
+  ctx.font='bold 72px Dancing Script,cursive';ctx.fillStyle='#ffd93d';
+  ctx.fillText(w.name,W/2,750);
+
+  // Message (wrapped)
+  ctx.font='30px Poppins,sans-serif';ctx.fillStyle='rgba(255,255,255,0.85)';
+  const words=(w.msg||DEFAULT_MSG).split(' ');
+  let line='',y=840;
+  for(const word of words){
+    const test=line?line+' '+word:word;
+    if(ctx.measureText(test).width>W-120&&line){
+      ctx.fillText(line,W/2,y);line=word;y+=42;
+      if(y>H-60){ctx.fillText('...'+' 🎂',W/2,y);break;}
+    } else line=test;
+  }
+  if(y<=H-60)ctx.fillText(line,W/2,y);
+
+  return canvas;
+}
+
+async function downloadWishImage(){
+  showToast('Generating image... 🎨');
+  const canvas=await buildWishImage();if(!canvas)return;
+  const link=document.createElement('a');
+  const w=wishes.find(w=>w.id===currentId);
+  link.download=`birthday-wish-${(w?.name||'wish').replace(/\s+/g,'-')}.png`;
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+  showToast('✅ Image downloaded!');
+}
+
+async function shareWishImage(){
+  if(!navigator.share&&!navigator.canShare){
+    return downloadWishImage();
+  }
+  showToast('Preparing image... 🎨');
+  const canvas=await buildWishImage();if(!canvas)return;
+  canvas.toBlob(async blob=>{
+    const w=wishes.find(w=>w.id===currentId);
+    const file=new File([blob],`birthday-wish-${w?.name||'wish'}.png`,{type:'image/png'});
+    try{
+      await navigator.share({title:`Happy Birthday ${w?.name||''}!`,files:[file]});
+    } catch(e){
+      // fallback
+      downloadWishImage();
+    }
+  },'image/png');
+}
+
+/* ════════════════════════════════
    DELETE
-════════════════════════════════════ */
+════════════════════════════════ */
 function askDelete(id){deleteId=id;document.getElementById('confirmOverlay').classList.add('on')}
 function closeConfirm(){document.getElementById('confirmOverlay').classList.remove('on');deleteId=null}
 function confirmDelete(){
@@ -798,9 +755,9 @@ function confirmDelete(){
   closeConfirm();renderHome();showToast('Wish deleted');
 }
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
    CONFETTI
-════════════════════════════════════ */
+════════════════════════════════ */
 const canvas=document.getElementById('cc');
 const ctx=canvas.getContext('2d');
 let pieces=[];
@@ -825,11 +782,11 @@ function fireConf(){
   requestAnimationFrame(loop);
 })();
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
    SPARKLES
-════════════════════════════════════ */
+════════════════════════════════ */
 document.addEventListener('click',e=>{
-  if(e.target.closest('#home .wish-card')||e.target.closest('.icon-btn')||e.target.closest('.confirm-overlay')||e.target.closest('.drawer-overlay')||e.target.closest('#create')||e.target.closest('.view-header'))return;
+  if(e.target.closest('.icon-btn')||e.target.closest('.confirm-overlay')||e.target.closest('.drawer-overlay'))return;
   sparks(e.clientX,e.clientY);
 });
 function sparks(x,y){
@@ -842,22 +799,33 @@ function sparks(x,y){
   }
 }
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
    TOAST
-════════════════════════════════════ */
+════════════════════════════════ */
 let toastTimer=null;
 function showToast(msg,type='ok'){
   const t=document.getElementById('toast');
-  t.textContent=msg;
-  t.className='toast on'+(type==='warn'?' warn':'');
+  t.textContent=msg;t.className='toast on'+(type==='warn'?' warn':'');
   if(toastTimer)clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>t.classList.remove('on'),2600);
 }
+function copyText(t,successMsg='✅ Copied!'){
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(t).then(()=>showToast(successMsg)).catch(()=>fbCopy(t,successMsg));
+  } else fbCopy(t,successMsg);
+}
+function fbCopy(t,successMsg='✅ Copied!'){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');showToast(successMsg)}
+  catch(e){showToast('⚠️ Could not copy','warn')}
+  document.body.removeChild(ta);
+}
 
-/* ════════════════════════════════════
+/* ════════════════════════════════
    INIT
-════════════════════════════════════ */
-loadWishes();renderHome();
+════════════════════════════════ */
+checkRoute();
 </script>
 </body>
 </html>
