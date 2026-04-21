@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;width:100%;overflow-x:hidden;font-family:'Poppins',sans-serif;background:#1a0a2e}
+canvas#cc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:2rem 1rem;
+  background:linear-gradient(135deg,#1a0a2e 0%,#2d1b69 40%,#4a1942 100%);
+}
+
+/* BG floating emoji items */
+.bg-item{
+  position:absolute;pointer-events:none;z-index:0;
+  animation:floatBG linear infinite;user-select:none;will-change:transform;
+}
+@keyframes floatBG{
+  0%{transform:translateY(110vh) rotate(-10deg);opacity:0}
+  6%{opacity:0.85}88%{opacity:0.85}
+  100%{transform:translateY(-160px) rotate(15deg);opacity:0}
+}
+
+/* TWINKLING STARS */
+.star{position:absolute;border-radius:50%;background:#fff;pointer-events:none;z-index:0;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:0.1}to{opacity:0.85}}
+
+/* PHOTO FRAME */
+#pf{
+  position:relative;z-index:2;width:200px;height:200px;border-radius:50%;
+  border:6px solid #fff;overflow:hidden;cursor:pointer;
+  background:rgba(255,255,255,0.07);flex-shrink:0;
+  box-shadow:0 0 0 8px rgba(255,107,157,0.4),0 0 50px rgba(228, 77, 127, 0.4);
+  transition:transform 0.3s;margin-bottom:1.5rem;
+  animation:pulse 2.5s ease-in-out infinite;
+}
+#pf:hover{transform:scale(1.07)}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 8px rgba(255,107,157,0.4),0 0 40px rgba(255,107,157,0.3)}
+  50%{box-shadow:0 0 0 16px rgba(255,107,157,0.12),0 0 70px rgba(255,107,157,0.6)}
+}
+#pf img{width:100%;height:100%;object-fit:cover;display:none}
+#pp{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:0.82rem;gap:8px}
+#fi{display:none}
+
+/* WISH TEXT */
+.wc{position:relative;z-index:2;text-align:center;color:#fff;max-width:700px;padding:0 1rem}
+.wsub{font-size:0.9rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.68);margin-bottom:0.4rem}
+.wtitle{
+  font-family:'Pacifico',cursive;
+  font-size:clamp(2.8rem,9vw,6.5rem);line-height:1.1;margin-bottom:0.3rem;
+  background:linear-gradient(135deg,#ffd93d,#ff6b9d,#6bcb77,#ff4d85,#c77dff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:300% 300%;animation:gradAnim 4s ease infinite;
+  filter:drop-shadow(0 0 24px rgba(255,107,157,0.5));
+}
+@keyframes gradAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.wname{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(2.2rem,6vw,4.5rem);color:#ffd93d;margin-bottom:0.8rem;
+  text-shadow:0 0 24px rgba(255,217,61,0.7);
+}
+.wmsg{font-size:clamp(0.9rem,2.5vw,1.08rem);color:rgba(255,255,255,0.87);max-width:580px;line-height:1.8;margin:0 auto 1.5rem}
+
+/* CONTROLS */
+#ctrl{
+  position:relative;z-index:2;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.18);border-radius:24px;padding:1.8rem;
+  width:min(680px,95vw);margin:1.5rem auto;
+}
+#ctrl h3{color:#fff;font-size:1rem;font-weight:600;margin-bottom:1.2rem;text-align:center;letter-spacing:1px}
+.crow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:1.1rem}
+.clbl{color:rgba(255,255,255,0.6);font-size:0.74rem;width:100%;text-align:center;letter-spacing:1px;display:block}
+.ig{width:100%;text-align:center}
+.ig label{color:rgba(255,255,255,0.65);font-size:0.74rem;display:block;margin-bottom:5px;letter-spacing:1px}
+.ig input,.ig textarea{
+  width:100%;padding:11px 15px;border-radius:12px;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  color:#fff;font-family:'Poppins',sans-serif;font-size:0.95rem;
+  outline:none;transition:border 0.3s,box-shadow 0.3s;resize:none;
+}
+.ig input::placeholder,.ig textarea::placeholder{color:rgba(255,255,255,0.38)}
+.ig input:focus,.ig textarea:focus{border-color:rgba(255,107,157,0.7);box-shadow:0 0 20px rgba(255,107,157,0.2)}
+
+.pbtn{
+  padding:9px 18px;border-radius:12px;border:2px solid rgba(255,255,255,0.3);
+  background:rgba(255,255,255,0.08);color:#fff;font-size:0.8rem;
+  cursor:pointer;transition:all 0.3s;font-family:'Poppins',sans-serif;
+}
+.pbtn:hover,.pbtn.act{border-color:#fff;background:rgba(255,255,255,0.22);transform:translateY(-2px)}
+
+.sw{
+  width:40px;height:40px;border-radius:50%;cursor:pointer;
+  border:3px solid transparent;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.35);
+}
+.sw:hover,.sw.act{transform:scale(1.25);border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,0.5)}
+
+.abtn{
+  padding:13px 26px;border-radius:50px;border:none;
+  font-family:'Poppins',sans-serif;font-size:0.93rem;font-weight:600;
+  cursor:pointer;transition:all 0.3s;letter-spacing:0.5px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+#bw{background:linear-gradient(135deg,#ff6b9d,#ffd93d);color:#fff}
+#bc{background:linear-gradient(135deg,#4d96ff,#6bcb77);color:#fff}
+#bs{background:linear-gradient(135deg,#c77dff,#ff6b9d);color:#fff}
+.abtn:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.abtn:active{transform:scale(0.97)}
+
+/* SHARE PANEL */
+#sp{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+  background:rgba(18,10,40,0.97);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.18);border-radius:20px;
+  color:#fff;padding:1.4rem 1.8rem;z-index:1200;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),opacity 0.4s;
+  opacity:0;pointer-events:none;text-align:center;min-width:300px;
+  box-shadow:0 12px 50px rgba(0,0,0,0.6);
+}
+#sp.on{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:all}
+#sp h4{font-size:1rem;margin-bottom:1rem;color:#ffd93d;letter-spacing:0.5px}
+.sopts{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.sopt{
+  padding:9px 15px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);
+  background:rgba(255,255,255,0.09);color:#fff;font-size:0.8rem;
+  cursor:pointer;transition:all 0.2s;font-family:'Poppins',sans-serif;
+}
+.sopt:hover{background:rgba(255,255,255,0.22);transform:translateY(-2px)}
+#sc{margin-top:0.9rem;background:none;border:none;color:rgba(255,255,255,0.45);font-size:0.8rem;cursor:pointer;font-family:'Poppins',sans-serif}
+#sc:hover{color:#fff}
+
+/* TOAST FEEDBACK */
+#toast{
+  position:fixed;bottom:120px;left:50%;transform:translateX(-50%);
+  background:rgba(107,203,119,0.95);color:#fff;
+  padding:10px 26px;border-radius:50px;
+  font-family:'Poppins',sans-serif;font-size:0.9rem;font-weight:600;
+  z-index:1300;box-shadow:0 4px 20px rgba(0,0,0,0.3);
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+}
+#toast.on{opacity:1}
+
+/* SPARKLE */
+.sp2{position:fixed;pointer-events:none;z-index:998;border-radius:50%;animation:spAnim 0.8s ease-out forwards}
+@keyframes spAnim{
+  0%{opacity:1;transform:scale(0)}50%{opacity:1;transform:scale(1.5)}
+  100%{opacity:0;transform:scale(0) translateY(-40px)}
+}
+
+@media(max-width:480px){#ctrl{padding:1.2rem}#pf{width:150px;height:150px}}
+</style>
+</head>
+<body>
+
+<canvas id="cc"></canvas>
+
+<div id="hero">
+  <div id="starsC"></div>
+  <div id="bgC"></div>
+
+  <div id="pf" onclick="document.getElementById('fi').click()">
+    <div id="pp">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+        <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        <path d="M17 3l1.5 1.5L21 2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="19" cy="5" r="2.5" stroke="white" fill="none"/>
+      </svg>
+      <span>📸 Upload Photo</span>
+    </div>
+    <img id="uph" alt="">
+  </div>
+  <input type="file" id="fi" accept="image/*">
+
+  <div class="wc">
+    <p class="wsub">✨ Wishing You A Very Special ✨</p>
+    <h1 class="wtitle">Happy Birthday!</h1>
+    <h2 class="wname" id="dn">Dear Friend</h2>
+    <p class="wmsg" id="dm">May this special day bring you endless joy, laughter, and all the love you deserve. Wishing you a year filled with beautiful moments and wonderful memories! 🎂🎉🎁</p>
+  </div>
+
+  <div id="ctrl">
+    <h3>🎨 Customize Your Birthday Wish</h3>
+
+    <div class="crow">
+      <div class="ig"><label>BIRTHDAY PERSON'S NAME</label>
+        <input type="text" id="ni" placeholder="Enter name here..." maxlength="40"></div>
+    </div>
+    <div class="crow">
+      <div class="ig"><label>BIRTHDAY MESSAGE</label>
+        <textarea id="mi" rows="3" placeholder="Write your heartfelt message..."></textarea></div>
+    </div>
+
+    <div class="crow">
+      <span class="clbl">BACKGROUND STYLE</span>
+      <button class="pbtn act" id="pb0" onclick="setBG('mix',this)">🎊 Mix All</button>
+      <button class="pbtn" id="pb1" onclick="setBG('hearts',this)">❤️ Hearts</button>
+      <button class="pbtn" id="pb2" onclick="setBG('balloons',this)">🎈 Balloons</button>
+      <button class="pbtn" id="pb3" onclick="setBG('cakes',this)">🎂 Cakes</button>
+    </div>
+
+    <div class="crow">
+      <span class="clbl">THEME COLOR</span>
+      <div class="sw act" style="background:linear-gradient(135deg,#1a0a2e,#4a1942)" onclick="setTheme('linear-gradient(135deg,#1a0a2e 0%,#2d1b69 40%,#4a1942 100%)',this)"></div>
+      <div class="sw" style="background:linear-gradient(135deg,#0a2e1a,#1a6b2e)" onclick="setTheme('linear-gradient(135deg,#0a2e1a 0%,#0d5016 50%,#1a6b2e 100%)',this)"></div>
+      <div class="sw" style="background:linear-gradient(135deg,#2e0a0a,#a01515)" onclick="setTheme('linear-gradient(135deg,#2e0a0a 0%,#6b1212 50%,#a01515 100%)',this)"></div>
+      <div class="sw" style="background:linear-gradient(135deg,#0a1a2e,#1240a0)" onclick="setTheme('linear-gradient(135deg,#0a1a2e 0%,#0d2f6b 50%,#1240a0 100%)',this)"></div>
+      <div class="sw" style="background:linear-gradient(135deg,#2e1a0a,#a05e15)" onclick="setTheme('linear-gradient(135deg,#2e1a0a 0%,#6b3a12 50%,#a05e15 100%)',this)"></div>
+      <div class="sw" style="background:linear-gradient(135deg,#2e0a20,#a01262)" onclick="setTheme('linear-gradient(135deg,#2e0a20 0%,#6b0a4a 50%,#a01262 100%)',this)"></div>
+      <div class="sw" style="background:linear-gradient(135deg,#0a0a14,#1a1a3e)" onclick="setTheme('linear-gradient(135deg,#0a0a14 0%,#1a1a3e 50%,#0a0a20 100%)',this)"></div>
+      <div class="sw" style="background:linear-gradient(135deg,#2e2800,#8a7000)" onclick="setTheme('linear-gradient(135deg,#2e2800 0%,#5e5010 50%,#8a7000 100%)',this)"></div>
+    </div>
+
+    <div class="crow">
+      <button class="abtn" id="bw" onclick="applyWish()">✨ Apply Wish</button>
+      <button class="abtn" id="bc" onclick="fireConf()">🎉 Celebrate!</button>
+      <button class="abtn" id="bs" onclick="openShare()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        Share
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Share Panel -->
+<div id="sp">
+  <h4>🎉 Share This Birthday Wish</h4>
+  <div class="sopts">
+    <button class="sopt" onclick="sv('copy')">📋 Copy Text</button>
+    <button class="sopt" onclick="sv('whatsapp')">💬 WhatsApp</button>
+    <button class="sopt" onclick="sv('telegram')">✈️ Telegram</button>
+    <button class="sopt" onclick="sv('twitter')">🐦 Twitter / X</button>
+    <button class="sopt" onclick="sv('facebook')">👤 Facebook</button>
+    <button class="sopt" onclick="sv('email')">📧 Email</button>
+    <button class="sopt" onclick="sv('print')">🖨️ Print / Save</button>
+  </div>
+  <button id="sc" onclick="closeShare()">✕ Close</button>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+/* STARS */
+const sc=document.getElementById('starsC');
+for(let i=0;i<70;i++){
+  const s=document.createElement('div');s.className='star';
+  const z=Math.random()*3+1;
+  s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s`;
+  sc.appendChild(s);
+}
+
+/* PHOTO */
+document.getElementById('fi').onchange=function(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=document.getElementById('uph');
+    img.src=ev.target.result;img.style.display='block';
+    document.getElementById('pp').style.display='none';
+    burst(window.innerWidth/2,220);
+  };r.readAsDataURL(f);
+};
+
+/* BG ITEMS */
+const bgSets={
+  mix:['❤️','🎈','🎂','💖','🎉','🎊','🍰','🎀','💕','🎈','🎂','❤️','🧁','💗','🎈','🌟','✨','💝'],
+  hearts:['❤️','💖','💕','💗','💓','🩷','💝','💞','❤️','💖','💕'],
+  balloons:['🎈','🎈','🎏','🎀','🎊','🪅','🎉','🎈','🎈','🎊'],
+  cakes:['🎂','🍰','🎂','🧁','🍭','🍬','🍫','🎂','🎂','🍰','🧁']
+};
+const bgSizes={mix:2.6,hearts:2.8,balloons:3.2,cakes:3.2};
+let curBG='mix',bgTimer=null;
+
+function spawnItem(){
+  const set=bgSets[curBG];
+  const emoji=set[Math.floor(Math.random()*set.length)];
+  const el=document.createElement('div');el.className='bg-item';
+  const baseSize=bgSizes[curBG];
+  const sz=(baseSize+(Math.random()*1.4-0.5)).toFixed(1);
+  const dur=10+Math.random()*12;
+  el.style.cssText=`left:${Math.random()*100}%;font-size:${sz}rem;animation-duration:${dur}s;animation-delay:0s`;
+  el.textContent=emoji;
+  document.getElementById('bgC').appendChild(el);
+  setTimeout(()=>el.remove(),(dur+1)*1000);
+}
+
+function startBG(){
+  if(bgTimer)clearInterval(bgTimer);
+  // Clear old items
+  document.getElementById('bgC').innerHTML='';
+  // Seed initial items spread across screen
+  for(let i=0;i<14;i++){
+    setTimeout(()=>{
+      const set=bgSets[curBG];
+      const emoji=set[Math.floor(Math.random()*set.length)];
+      const el=document.createElement('div');el.className='bg-item';
+      const sz=(bgSizes[curBG]+(Math.random()*1.2-0.4)).toFixed(1);
+      const dur=10+Math.random()*12;
+      const startPct=Math.random(); // start from random height
+      el.style.cssText=`left:${Math.random()*100}%;font-size:${sz}rem;animation-duration:${dur}s;animation-delay:0s`;
+      // Override to start mid-air
+      el.style.animationDelay=`-${(startPct*dur).toFixed(1)}s`;
+      el.textContent=emoji;
+      document.getElementById('bgC').appendChild(el);
+      setTimeout(()=>el.remove(),(dur+3)*1000);
+    },i*100);
+  }
+  bgTimer=setInterval(spawnItem,700);
+}
+
+function setBG(mode,el){
+  curBG=mode;
+  document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('act'));
+  el.classList.add('act');
+  startBG();burst(window.innerWidth/2,300);
+}
+startBG();
+
+/* THEMES */
+function setTheme(bg,el){
+  document.getElementById('hero').style.background=bg;
+  document.querySelectorAll('.sw').forEach(s=>s.classList.remove('act'));
+  el.classList.add('act');
+  burst(window.innerWidth/2,window.innerHeight/2);
+}
+
+/* APPLY WISH */
+function applyWish(){
+  const n=document.getElementById('ni').value.trim();
+  const m=document.getElementById('mi').value.trim();
+  if(n)document.getElementById('dn').textContent=n;
+  if(m)document.getElementById('dm').textContent=m;
+  burst(window.innerWidth/2,window.innerHeight/3);
+  fireConf();
+}
+
+/* CONFETTI */
+const canvas=document.getElementById('cc');
+const ctx=canvas.getContext('2d');
+let pieces=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+
+function fireConf(){
+  const cols=['#ff6b9d','#ffd93d','#6bcb77','#4d96ff','#c77dff','#ff9de2','#ff6b6b','#48cae4','#ffa552'];
+  for(let i=0;i<230;i++){
+    pieces.push({
+      x:Math.random()*canvas.width,y:-20,
+      w:Math.random()*14+4,h:Math.random()*8+4,
+      color:cols[Math.floor(Math.random()*cols.length)],
+      vx:(Math.random()-0.5)*8,vy:Math.random()*4.5+2,
+      angle:Math.random()*360,spin:(Math.random()-0.5)*9,
+      opacity:1,life:0
+    });
+  }
+}
+(function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces=pieces.filter(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.09;p.angle+=p.spin;p.life++;
+    p.opacity=Math.max(0,1-p.life/210);
+    ctx.save();ctx.globalAlpha=p.opacity;
+    ctx.translate(p.x,p.y);ctx.rotate(p.angle*Math.PI/180);
+    ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx.restore();
+    return p.y<canvas.height+60&&p.opacity>0;
+  });
+  requestAnimationFrame(loop);
+})();
+
+/* SPARKLES */
+document.addEventListener('click',e=>{
+  if(e.target.closest('#ctrl')||e.target.closest('#pf')||e.target.closest('#sp'))return;
+  sparks(e.clientX,e.clientY);
+});
+function sparks(x,y){
+  const cols=['#ffd93d','#ff6b9d','#6bcb77','#4d96ff','#c77dff','#fff'];
+  for(let i=0;i<10;i++){
+    const s=document.createElement('div');s.className='sp2';
+    const z=Math.random()*14+6,ang=Math.random()*360,dist=Math.random()*70+20;
+    s.style.cssText=`width:${z}px;height:${z}px;left:${x}px;top:${y}px;background:${cols[Math.floor(Math.random()*cols.length)]};transform:translate(${Math.cos(ang*Math.PI/180)*dist}px,${Math.sin(ang*Math.PI/180)*dist}px)`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+  }
+}
+function burst(x,y){for(let i=0;i<6;i++)setTimeout(()=>sparks(x+(Math.random()*80-40),y+(Math.random()*80-40)),i*80)}
+
+/* SHARE */
+function openShare(){document.getElementById('sp').classList.add('on')}
+function closeShare(){document.getElementById('sp').classList.remove('on')}
+
+function showToast(msg,color){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.background=color||'rgba(107,203,119,0.96)';
+  t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2500);
+}
+
+function sv(method){
+  const name=document.getElementById('dn').textContent||'Dear Friend';
+  const msg=document.getElementById('dm').textContent||'Happy Birthday!';
+  const text=`🎂 Happy Birthday ${name}! 🎉\n\n${msg}\n\n🎈 Have a wonderful day! ✨`;
+  const url=window.location.href;
+
+  if(method==='copy'){
+    const copy=text+'\n\n🔗 '+url;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(copy).then(()=>{
+        showToast('✅ Copied to clipboard!');closeShare();
+      }).catch(()=>fallbackCopy(copy));
+    } else {fallbackCopy(copy)}
+  }
+  else if(method==='whatsapp'){
+    window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(text+'\n'+url),'_blank');
+    closeShare();
+  }
+  else if(method==='telegram'){
+    window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank');
+    closeShare();
+  }
+  else if(method==='twitter'){
+    window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');
+    closeShare();
+  }
+  else if(method==='facebook'){
+    window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank');
+    closeShare();
+  }
+  else if(method==='email'){
+    window.open('mailto:?subject='+encodeURIComponent('🎂 Happy Birthday '+name+'!')+'&body='+encodeURIComponent(text+'\n\n'+url));
+    closeShare();
+  }
+  else if(method==='print'){
+    const c=document.getElementById('ctrl');
+    const spe=document.getElementById('sp');
+    c.style.display='none';spe.classList.remove('on');
+    setTimeout(()=>{
+      window.print();
+      setTimeout(()=>{c.style.display='';},600);
+    },400);
+  }
+
+  // also try native share
+  if(method!=='copy'&&method!=='print'&&navigator.share){
+    navigator.share({title:'Happy Birthday '+name+'!',text:text,url:url}).catch(()=>{});
+  }
+}
+
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');showToast('✅ Copied!');}
+  catch(e){showToast('⚠️ Copy manually','rgba(255,107,61,0.95)');}
+  document.body.removeChild(ta);closeShare();
+}
+
+/* AUTO CELEBRATE */
+setTimeout(fireConf,600);
+setTimeout(fireConf,3200);
+</script>
+</body>
+</html>
